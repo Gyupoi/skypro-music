@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Skypro.Music
 
-## Getting Started
+**Skypro.Music** — музыкальный веб-сервис, разработанный в рамках учебного проекта Skypro. Приложение позволяет прослушивать музыкальные композиции, искать и фильтровать треки, управлять избранным и пользоваться музыкальными подборками.
 
-First, run the development server:
+## Возможности
+
+- Регистрация и авторизация пользователей.
+- Просмотр списка музыкальных треков.
+- Поиск треков по названию.
+- Фильтрация по исполнителям и жанрам.
+- Сортировка треков по дате выпуска.
+- Прослушивание музыки через встроенный аудиоплеер.
+- Управление воспроизведением: пауза, следующий и предыдущий трек.
+- Перемешивание и повтор воспроизведения.
+- Регулировка громкости и перемотка трека.
+- Добавление и удаление треков из избранного.
+- Просмотр избранных треков.
+- Просмотр музыкальных подборок.
+
+## Технологии
+
+- **Next.js 16** — React-фреймворк.
+- **React** — библиотека для создания пользовательского интерфейса.
+- **TypeScript** — типизация JavaScript.
+- **CSS Modules** — стилизация компонентов.
+- **Vitest** — тестирование.
+- **React Testing Library** — тестирование компонентов.
+- **ESLint** — проверка качества кода.
+
+## Установка и запуск
+
+Для запуска проекта необходимо установить Node.js и npm.
+
+1. Клонировать репозиторий:
+
+```bash
+git clone <ссылка-на-репозиторий>
+```
+
+2. Перейти в папку проекта:
+
+```bash
+cd skypro-music
+```
+
+3. Установить зависимости:
+
+```bash
+npm install
+```
+
+4. Запустить проект в режиме разработки:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+5. Открыть в браузере:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Проверка проекта
 
-## Learn More
+Запуск тестов:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm test -- --run
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Проверка TypeScript:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npx tsc --noEmit
+```
 
-## Deploy on Vercel
+Проверка ESLint:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run lint
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Создание production-сборки:
+
+```bash
+npm run build
+```
+
+## API
+
+Для получения данных и выполнения операций с музыкальными треками используется API музыкального сервиса Skypro.
