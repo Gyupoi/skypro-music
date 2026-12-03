@@ -148,11 +148,6 @@ export async function getTracks(): Promise<Track[]> {
   return response.data;
 }
 
-// Получение одного трека
-export function getTrack(id: number): Promise<Track> {
-  return request<Track>(`/catalog/track/${id}/`);
-}
-
 // Регистрация пользователя
 export function registerUser(
   email: string,
@@ -198,10 +193,10 @@ export async function getCollection(id: number): Promise<Collection> {
 }
 
 // Получение треков конкретной подборки
-export async function getCollectionTracks(id: number): Promise<Track[]> {
-  const collection = await getCollection(id);
-  const tracks = await getTracks();
-
+export function getCollectionTracks(
+  collection: Collection,
+  tracks: Track[],
+): Track[] {
   return collection.items
     .map((trackId) => tracks.find((track) => track._id === trackId))
     .filter((track): track is Track => track !== undefined);

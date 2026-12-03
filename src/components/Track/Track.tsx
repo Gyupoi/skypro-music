@@ -5,7 +5,6 @@ import styles from './Track.module.css';
 
 type TrackProps = {
   title: string;
-  titleSpan?: string;
   author: string;
   album: string;
   time: string;
@@ -18,7 +17,6 @@ type TrackProps = {
 
 export default function Track({
   title,
-  titleSpan,
   author,
   album,
   time,
@@ -66,9 +64,6 @@ export default function Track({
               onClick={(event) => event.preventDefault()}
             >
               {title}
-              {titleSpan && (
-                <span className={styles.trackTitleSpan}>{titleSpan}</span>
-              )}
             </Link>
           </div>
         </div>

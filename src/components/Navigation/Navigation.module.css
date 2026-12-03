@@ -72,8 +72,8 @@
   box-shadow: none;
 }
 
-.menuList button:focus,
-.menuList button:active {
-  outline: none;
-  box-shadow: none;
+.menuList button:focus-visible {
+  outline: 2px solid #b672ff;
+  outline-offset: 4px;
+  border-radius: 4px;
 }

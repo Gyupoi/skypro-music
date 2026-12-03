@@ -19,6 +19,7 @@ export default function Search({ value, onChange }: SearchProps) {
         type="search"
         placeholder="Поиск"
         name="search"
+        aria-label="Поиск треков"
         value={value}
         onChange={(event) => onChange(event.target.value)}
       />

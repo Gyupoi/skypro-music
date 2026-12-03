@@ -225,8 +225,6 @@ export default function MainLayout({ children }: MainLayoutProps) {
               }
             }}
           />
-
-          <footer className="footer"></footer>
         </div>
       </div>
     </MusicPlayerContext.Provider>
