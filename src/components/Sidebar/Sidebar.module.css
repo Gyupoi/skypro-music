@@ -68,3 +68,9 @@
 .sidebarImg {
   display: block;
 }
+
+.sidebarIcon:focus-visible {
+  outline: 2px solid #b672ff;
+  outline-offset: 4px;
+  border-radius: 50%;
+}

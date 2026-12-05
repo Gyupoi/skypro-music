@@ -4,21 +4,21 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 
 import { useMusicPlayer } from '@/components/MainLayout/MainLayout';
-
 import Search from '@/components/Search/Search';
 import Playlist from '@/components/Playlist/Playlist';
 
 import {
-  getCollectionTracks,
   getCollection,
+  getTracks,
+  getCollectionTracks,
   type Track,
   type Collection,
 } from '@/api/api';
 
 import { searchTracks } from '@/utils/trackUtils';
 
-function CollectionContent() {
-  const params = useParams();
+export default function CollectionPage() {
+  const params = useParams<{ id: string }>();
   const id = Number(params.id);
 
   const {
@@ -47,10 +47,12 @@ function CollectionContent() {
           throw new Error('Некорректный адрес подборки');
         }
 
-        const [collectionData, collectionTracks] = await Promise.all([
+        const [collectionData, allTracks] = await Promise.all([
           getCollection(id),
-          getCollectionTracks(id),
+          getTracks(),
         ]);
+
+        const collectionTracks = getCollectionTracks(collectionData, allTracks);
 
         setCollection(collectionData);
         setTracks(collectionTracks);
@@ -114,8 +116,4 @@ function CollectionContent() {
       )}
     </>
   );
-}
-
-export default function CollectionPage() {
-  return <CollectionContent />;
 }

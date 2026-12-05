@@ -15,7 +15,7 @@ import {
   type SortOrder,
 } from '@/utils/trackUtils';
 
-function HomeContent() {
+export default function Home() {
   const {
     currentTrack,
     isPlaying,
@@ -133,8 +133,4 @@ function HomeContent() {
       )}
     </>
   );
-}
-
-export default function Home() {
-  return <HomeContent />;
 }

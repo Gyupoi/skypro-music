@@ -143,3 +143,9 @@
   font-size: 12px;
   text-align: center;
 }
+
+.submit:focus-visible,
+.link:focus-visible {
+  outline: 2px solid #b672ff;
+  outline-offset: 3px;
+}

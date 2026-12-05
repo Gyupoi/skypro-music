@@ -177,7 +177,7 @@ export default function Player({
                 className={`${styles.playerBtnRepeat} ${styles.btnIcon} ${
                   isRepeat ? styles.activeMode : ''
                 }`}
-                onClick={() => setIsRepeat(!isRepeat)}
+                onClick={() => setIsRepeat((previous) => !previous)}
                 aria-label="Повтор трека"
                 aria-pressed={isRepeat}
               >
